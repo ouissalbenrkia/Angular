@@ -24,7 +24,9 @@
       <button (click)="deleteTask(task.name)">
   Supprimer
 </button>
-    </li>
+       </li>
+  } @empty {
+    <li>Aucune tâche disponible.</li>
   }
 </ul>
 
