@@ -1,7 +1,42 @@
 <h1>{{ title }}</h1>
 
-<button (click)="rename()">Renommer</button>
+<button (click)="rename()">
+  Renommer le titre
+</button>
 
-<button [disabled]="!canDelete">Supprimer</button>
+<hr>
+<h2>Ma liste de tâches</h2>
 
-<router-outlet />
+<ul>
+  @for (task of tasks; track task.name) {
+    <li>
+      {{ task.name }}
+
+      @if (task.completed) {
+        <span> - Terminée </span>
+      } @else {
+        <span> - En cours </span>
+      }
+
+      <button (click)="toggleTask(task)">
+        Changer l'état
+      </button>
+      <button (click)="deleteTask(task.name)">
+  Supprimer
+</button>
+    </li>
+  }
+</ul>
+
+<hr>
+<h2>Gestion des tâches</h2>
+
+@if (canDelete) {
+  <p>Suppression autorisée</p>
+} @else {
+  <p>Suppression interdite</p>
+}
+
+<button (click)="deletePermission()">
+  Changer la permission
+</button>
